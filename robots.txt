@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brighthaoden.01-infinity.com/sitemap.xml

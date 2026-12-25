@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="ltr">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.desc}}">
+<meta name="theme-color" content="#0c0f2e">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="{{site}}{{path}}">
+<link rel="alternate" hreflang="ja" href="{{site}}">
+<link rel="alternate" hreflang="en" href="{{site}}en/">
+<link rel="alternate" hreflang="x-default" href="{{site}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{meta.site}}">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.ogdesc}}">
+<meta property="og:url" content="{{site}}{{path}}">
+<meta property="og:image" content="{{site}}img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{meta.ogalt}}">
+<meta property="og:locale" content="{{meta.locale}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{meta.title}}">
+<meta name="twitter:description" content="{{meta.ogdesc}}">
+<meta name="twitter:image" content="{{site}}img/og.jpg">
+<meta name="apple-itunes-app" content="app-id=6848801595">
+<link rel="icon" href="{{b}}favicon.ico" sizes="any">
+<link rel="icon" href="{{b}}favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="{{b}}apple-touch-icon.png">
+<link rel="manifest" href="{{b}}site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&family=Cinzel:wght@600&display=swap">
+<link rel="preload" as="image" href="{{b}}img/hero_wide.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="{{b}}img/hero_tall.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="stylesheet" href="{{b}}css/site.css">
+<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body class="lang-{{lang}}">
+<a class="skip" href="#main">{{a11y.skip}}</a>
+
+<header class="hdr" id="top">
+  <div class="hdr__in">
+    <a class="hdr__logo" href="#top" aria-label="{{meta.site}}">
+      <img src="{{b}}img/icon.webp" width="36" height="36" alt="">
+      <span>{{logo}}</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="{{a11y.nav}}">
+      <ul>
+        <li><a href="#story">{{nav.story}}</a></li>
+        <li><a href="#characters">{{nav.chars}}</a></li>
+        <li><a href="#world">{{nav.world}}</a></li>
+        <li><a href="#game">{{nav.game}}</a></li>
+        <li><a href="#screens">{{nav.screens}}</a></li>
+        <li><a href="#news">{{nav.news}}</a></li>
+        <li><a href="#faq">{{nav.faq}}</a></li>
+      </ul>
+      <a class="nav__lang" href="{{langHref}}" hreflang="{{langOther}}" lang="{{langOther}}">{{langLabel}}</a>
+    </nav>
+    <a class="hdr__cta" href="#download">{{cta.short}}</a>
+    <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="{{a11y.menu}}"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__art" data-parallax="0.35">
+    <picture>
+      <source media="(max-width: 760px)" srcset="{{b}}img/hero_tall.webp" width="720" height="1280">
+      <source srcset="{{b}}img/hero_wide_960.webp 960w, {{b}}img/hero_wide.webp 1600w" sizes="100vw">
+      <img src="{{b}}img/hero_wide.webp" width="1600" height="914" alt="{{hero.alt}}" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <canvas class="hero__motes" aria-hidden="true"></canvas>
+  <div class="hero__veil" aria-hidden="true"></div>
+  <div class="hero__copy">
+    <p class="hero__en" aria-hidden="true">BRIGHT — HERO KING SAGA</p>
+    <h1 id="hero-title" class="logo"><span class="logo__main">{{logo}}</span></h1>
+    <p class="hero__meter" aria-label="{{hero.meterLabel}}">
+      <span class="hero__meter-k">{{hero.meterK}}</span>
+      <span class="hero__meter-v" data-meter>1</span>
+    </p>
+    <p class="hero__catch">{{hero.catch}}</p>
+    <div class="stores stores--hero">{{stores}}</div>
+    <p class="hero__free">{{hero.free}}</p>
+  </div>
+  <a class="hero__scroll" href="#story" aria-label="{{a11y.scroll}}"><span></span></a>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="sec story" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <header class="sec__h reveal">
+      <p class="sec__no">I</p>
+      <p class="sec__en">STORY</p>
+      <h2 id="story-h">{{story.h}}</h2>
+    </header>
+    <div class="story__grid">
+      <figure class="story__fig reveal">
+        <img src="{{b}}img/world/ev_measure_one.webp" width="720" height="1280" loading="lazy" decoding="async" alt="{{story.alt}}">
+        <figcaption>{{story.cap}}</figcaption>
+      </figure>
+      <div class="story__text reveal">
+        {{story.body}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" aria-label="{{quote.label}}">
+  <div class="quote__bg" data-parallax="0.18"><img src="{{b}}img/world/ev_rusty_sword.webp" width="720" height="1280" loading="lazy" decoding="async" alt=""></div>
+  <blockquote class="quote__in reveal">
+    <p>{{quote.text}}</p>
+    <footer>{{quote.who}}</footer>
+  </blockquote>
+</section>
+
+<!-- ============ CHARACTERS ============ -->
+<section class="sec chars" id="characters" aria-labelledby="chars-h">
+  <div class="wrap">
+    <header class="sec__h reveal">
+      <p class="sec__no">II</p>
+      <p class="sec__en">CHARACTERS</p>
+      <h2 id="chars-h">{{chars.h}}</h2>
+    </header>
+    <div class="cast reveal">
+      <div class="cast__tabs" role="tablist" aria-label="{{chars.h}}">{{cast.tabs}}</div>
+      <div class="cast__stage">{{cast.panels}}</div>
+    </div>
+    <div class="later reveal">
+      <h3 class="later__h">{{chars.laterH}}</h3>
+      <ul class="later__list">{{cast.later}}</ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORLD / CHAPTERS ============ -->
+<section class="sec world" id="world" aria-labelledby="world-h">
+  <div class="wrap">
+    <header class="sec__h reveal">
+      <p class="sec__no">III</p>
+      <p class="sec__en">CHAPTERS</p>
+      <h2 id="world-h">{{world.h}}</h2>
+      <p class="sec__lead">{{world.lead}}</p>
+    </header>
+  </div>
+  <div class="rail" tabindex="0" aria-label="{{world.railLabel}}">
+    <ol class="rail__list">{{chapters}}</ol>
+  </div>
+  <div class="wrap"><p class="rail__hint" aria-hidden="true">{{world.hint}}</p></div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section class="sec game" id="game" aria-labelledby="game-h">
+  <div class="wrap">
+    <header class="sec__h reveal">
+      <p class="sec__no">IV</p>
+      <p class="sec__en">GAME SYSTEM</p>
+      <h2 id="game-h">{{game.h}}</h2>
+    </header>
+    <div class="feats">{{features}}</div>
+  </div>
+</section>
+
+<!-- ============ SCREENS ============ -->
+<section class="sec screens" id="screens" aria-labelledby="ss-h">
+  <div class="wrap">
+    <header class="sec__h reveal">
+      <p class="sec__no">V</p>
+      <p class="sec__en">SCREENSHOTS</p>
+      <h2 id="ss-h">{{ss.h}}</h2>
+    </header>
+  </div>
+  <div class="ss" tabindex="0" aria-label="{{ss.h}}">
+    <ul class="ss__list">{{screens}}</ul>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="dl" id="download" aria-labelledby="dl-h">
+  <div class="dl__bg" aria-hidden="true"></div>
+  <div class="wrap dl__in reveal">
+    <img class="dl__icon" src="{{b}}img/icon.webp" width="120" height="120" alt="" loading="lazy">
+    <h2 id="dl-h">{{dl.h}}</h2>
+    <p>{{dl.body}}</p>
+    <div class="stores">{{stores}}</div>
+    <p class="dl__note">{{dl.note}}</p>
+  </div>
+</section>
+
+<!-- ============ NEWS ============ -->
+<section class="sec news" id="news" aria-labelledby="news-h">
+  <div class="wrap wrap--narrow">
+    <header class="sec__h reveal">
+      <p class="sec__no">VI</p>
+      <p class="sec__en">NEWS</p>
+      <h2 id="news-h">{{news.h}}</h2>
+    </header>
+    <ul class="news__list reveal">{{news}}</ul>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap wrap--narrow">
+    <header class="sec__h reveal">
+      <p class="sec__no">VII</p>
+      <p class="sec__en">FAQ</p>
+      <h2 id="faq-h">{{faq.h}}</h2>
+    </header>
+    <div class="faq__list reveal">{{faq}}</div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <a class="ftr__logo" href="#top"><img src="{{b}}img/icon.webp" width="56" height="56" alt="" loading="lazy"><span>{{logo}}</span></a>
+    <ul class="ftr__links">
+      <li><a href="https://yoshitetsusuzuki.github.io/tenkyu/" rel="noopener">{{ftr.support}}</a></li>
+      <li><a href="https://yoshitetsusuzuki.github.io/tenkyu/privacy.html" rel="noopener">{{ftr.privacy}}</a></li>
+      <li><a href="https://yoshitetsusuzuki.github.io/tenkyu/terms.html" rel="noopener">{{ftr.terms}}</a></li>
+      <li><a href="https://yoshitetsusuzuki.github.io/tenkyu/tokusho.html" rel="noopener">{{ftr.tokusho}}</a></li>
+      <li><a href="https://yoshitetsusuzuki.github.io/tenkyu/shikin.html" rel="noopener">{{ftr.shikin}}</a></li>
+    </ul>
+    <p class="ftr__lang"><a href="{{langHref}}" hreflang="{{langOther}}" lang="{{langOther}}">{{langLabel}}</a></p>
+    <p class="ftr__note">{{ftr.note}}</p>
+    <p class="ftr__copy"><small>© 2026 {{ftr.owner}}</small></p>
+  </div>
+</footer>
+
+<div class="dock" aria-hidden="true">
+  <a class="dock__btn" href="#download" tabindex="-1">{{cta.dock}}</a>
+</div>
+
+<dialog class="lb" aria-label="{{a11y.lightbox}}">
+  <button class="lb__x" type="button" aria-label="{{a11y.close}}">×</button>
+  <img alt="">
+</dialog>
+
+<script src="{{b}}js/site.js" defer></script>
+</body>
+</html>
