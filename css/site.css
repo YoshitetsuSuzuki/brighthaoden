@@ -96,12 +96,10 @@ button { font: inherit; color: inherit; }
 .hero__free { font-size: 13px; color: var(--mute); margin: 16px 0 0; opacity: 0; animation: up 1s 2.6s var(--ease) forwards; }
 .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .stores--hero { opacity: 0; animation: up 1s 2.4s var(--ease) forwards; }
-.store { display: inline-flex; align-items: center; gap: 10px; min-width: 196px; padding: 10px 20px 10px 16px; border-radius: 14px; text-decoration: none; background: #05060f; border: 1px solid rgba(255, 255, 255, .28); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .8); transition: transform .25s var(--ease), border-color .25s, box-shadow .25s; }
-.store:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 16px 36px -12px rgba(242, 196, 109, .45); }
-.store svg { width: 28px; height: 28px; flex: none; }
-.store span { display: flex; flex-direction: column; text-align: left; line-height: 1.15; }
-.store small { font-size: 11px; color: #cfd3f0; }
-.store b { font-size: 18px; letter-spacing: .02em; }
+.store { display: inline-block; border-radius: 10px; line-height: 0; text-decoration: none; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .8); transition: transform .25s var(--ease), box-shadow .25s; }
+.store:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(242, 196, 109, .45); }
+.store:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.store img { display: block; height: 55px; width: auto; }
 .hero__scroll { position: absolute; left: 50%; bottom: 26px; width: 26px; height: 42px; margin-left: -13px; border: 2px solid rgba(255, 255, 255, .6); border-radius: 14px; }
 .hero__scroll span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--gold); animation: wheel 1.8s infinite; }
 @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
@@ -313,8 +311,7 @@ button { font: inherit; color: inherit; }
   .hero__veil { background: linear-gradient(180deg, rgba(11, 14, 42, .45) 0, transparent 14%, transparent 34%, rgba(11, 14, 42, .72) 52%, rgba(11, 14, 42, .9) 70%, var(--night) 100%); }
   .hero__copy { margin: 0 auto; padding-bottom: 90px; }
   .hero__meter-v { font-size: 52px; }
-  .store { min-width: 0; flex: 1 1 150px; padding: 10px 14px; }
-  .store b { font-size: 16px; }
+  .store img { height: 48px; }
   .story__grid { grid-template-columns: 1fr; }
   .story__fig { width: 86%; margin-inline: auto; }
   .cast__stage { min-height: 0; border-radius: 22px; }

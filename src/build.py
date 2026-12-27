@@ -64,7 +64,7 @@ JA = {
   'faq.h': 'よくある質問',
   'ftr.support': 'サポート・お問い合わせ', 'ftr.privacy': 'プライバシーポリシー', 'ftr.terms': '利用規約',
   'ftr.tokusho': '特定商取引法に基づく表記', 'ftr.shikin': '資金決済法に基づく表示',
-  'ftr.note': '「App Store」は Apple Inc. の、「Google Play」は Google LLC の商標です。',
+  'ftr.note': 'Apple および Apple ロゴは、米国その他の国で登録された Apple Inc. の商標です。App Store は Apple Inc. のサービスマークです。Google Play および Google Play ロゴは Google LLC の商標です。',
   'ftr.owner': '株式会社インフィニティ（INFINITY GAMES）',
 }
 
@@ -112,7 +112,7 @@ EN = {
   'faq.h': 'FAQ',
   'ftr.support': 'Support & Contact', 'ftr.privacy': 'Privacy Policy', 'ftr.terms': 'Terms of Use',
   'ftr.tokusho': 'Specified Commercial Transactions Act (Japanese)', 'ftr.shikin': 'Payment Services Act notice (Japanese)',
-  'ftr.note': 'App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC.',
+  'ftr.note': 'Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.',
   'ftr.owner': 'INFINITY GAMES (Infinity Inc.)',
 }
 
@@ -242,11 +242,14 @@ APPLE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColo
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d27b" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.7-.6-1.2V3.5c0-.5.2-1 .6-1.2z"/><path fill="#ffcf3f" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1 .6 1 1.6 0 2.2z"/><path fill="#ff5a5f" d="M13.4 12 3.6 21.7c.3.2.8.2 1.3-.1l11.8-6.3z"/><path fill="#3bb2ff" d="M13.4 12 16.7 8.7 4.9 2.4c-.5-.3-1-.3-1.3-.1z"/></svg>'
 
 
-def stores(t):
-    return (f'<a class="store store--apple" href="{APP_STORE}" rel="noopener" data-store="ios">{APPLE_SVG}'
-            f'<span><small>{t["store.apple.s"]}</small><b>{t["store.apple.l"]}</b></span></a>'
-            f'<a class="store store--google" href="{GOOGLE_PLAY}" rel="noopener" data-store="android">{PLAY_SVG}'
-            f'<span><small>{t["store.google.s"]}</small><b>{t["store.google.l"]}</b></span></a>')
+def stores(t, b=''):
+    l = t['lang']
+    a_alt = 'App Store からダウンロード' if l == 'ja' else 'Download on the App Store'
+    g_alt = 'Google Play で手に入れよう' if l == 'ja' else 'Get it on Google Play'
+    return (f'<a class="store store--apple" href="{APP_STORE}" rel="noopener" data-store="ios">'
+            f'<img src="{b}img/badges/appstore_{l}.svg" alt="{a_alt}" width="{150 if l == "ja" else 164}" height="55" decoding="async"></a>'
+            f'<a class="store store--google" href="{GOOGLE_PLAY}" rel="noopener" data-store="android">'
+            f'<img src="{b}img/badges/googleplay_{l}.png" alt="{g_alt}" width="185" height="55" decoding="async"></a>')
 
 
 def cast_html(lang, b):
@@ -335,11 +338,16 @@ def jsonld(t, lang):
     return json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
 
 
+def ver(rel):
+    import hashlib
+    return hashlib.md5(open(os.path.join(HERE, '..', rel), 'rb').read()).hexdigest()[:8]
+
+
 def render(t, lang, b, path):
     tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
     tabs, panels, later = cast_html(lang, b)
     t = dict(t)
-    t.update({'b': b, 'site': SITE, 'path': path, 'ogimg': SITE + ('img/og.jpg' if lang == 'ja' else 'img/og_en.jpg'), 'stores': stores(t),
+    t.update({'v.css': ver('css/site.css'), 'v.js': ver('js/site.js'), 'b': b, 'site': SITE, 'path': path, 'ogimg': SITE + ('img/og.jpg' if lang == 'ja' else 'img/og_en.jpg'), 'stores': stores(t, b),
               'cast.tabs': tabs, 'cast.panels': panels, 'cast.later': later,
               'chapters': chapters_html(lang, t, b), 'features': feats_html(lang),
               'screens': screens_html(lang, b), 'news': news_html(lang), 'faq': faq_html(lang),
