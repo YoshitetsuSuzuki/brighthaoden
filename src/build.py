@@ -125,12 +125,12 @@ CAST = [
        en=dict(name='Bright', ruby='ブライト', role='Protagonist  |  E-rank, Combat Power 1',
                desc='A fifteen-year-old boy born in the empire of Gard. The crystal measured him at a mere “1”. Cast out by his S-rank brother and flung to the edge of the continent, his swordsmanship is ordinary — but he has never learned how to give up.',
                line='I won’t die. I won’t die in a place like this!')),
-  dict(id='celes', img=None, face=None, color='#9fd0ff', color2='#1d2b5c',
+  dict(id='celes', img='chars/celes.webp', w=512, h=768, face='chars/celes_face.webp', color='#9fd0ff', color2='#1d2b5c',
        ja=dict(name='セレス', ruby='Celes', role='白の国エルナの王女　｜　騎士',
-               desc='巣窟から逃げ延びたブライトを救った、追われる国の王女。おしとやか、とは一度も言われたことがない。月に十頭は魔獣を斬る、前に立つ剣士。数字ではなく「あきらめない力」を見る人。',
+               desc='巣窟から逃げ延びたブライトを救った、追われる国の王女。おしとやか、とは一度も言われたことがない。月に十頭は魔獣を仕留める、前に立つ槍の騎士。数字ではなく「あきらめない力」を見る人。',
                line='逃げるのにも、力はいるの。足と、頭と――あきらめない力が。'),
        en=dict(name='Celes', ruby='セレス', role='Princess of Erna, the White Kingdom  |  Knight',
-               desc='The princess of a hunted kingdom who rescued Bright after he crawled out of the lair. Nobody has ever called her demure. She cuts down ten monsters a month and fights on the front line — and she looks for the will to keep going, not for numbers.',
+               desc='The princess of a hunted kingdom who rescued Bright after he crawled out of the lair. Nobody has ever called her demure. She brings down ten monsters a month, a lance-knight on the front line — and she looks for the will to keep going, not for numbers.',
                line='Even running away takes strength. Legs, a head — and the strength not to give up.')),
   dict(id='berka', img='chars/berka.webp', w=512, h=768, face='chars/berka_face.webp', color='#ff7a4a', color2='#4a1c1c',
        ja=dict(name='ベルカ', ruby='Berka', role='辺境ラグナ守備隊の隊長　｜　槍',
@@ -324,7 +324,7 @@ def jsonld(t, lang):
     data = [
       {'@context': 'https://schema.org', '@type': 'VideoGame', 'name': t['logo'],
        'alternateName': 'Bright: Hero King Saga' if lang == 'ja' else 'ブライト覇王伝',
-       'description': t['meta.desc'], 'url': SITE + ('' if lang == 'ja' else 'en/'), 'image': SITE + 'img/og.jpg',
+       'description': t['meta.desc'], 'url': SITE + ('' if lang == 'ja' else 'en/'), 'image': SITE + ('img/og.jpg' if lang == 'ja' else 'img/og_en.jpg'),
        'genre': ['RPG', 'Fantasy'], 'gamePlatform': ['iOS', 'Android'], 'operatingSystem': 'iOS, Android',
        'applicationCategory': 'GameApplication', 'inLanguage': lang,
        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'JPY' if lang == 'ja' else 'USD'},
@@ -339,7 +339,7 @@ def render(t, lang, b, path):
     tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
     tabs, panels, later = cast_html(lang, b)
     t = dict(t)
-    t.update({'b': b, 'site': SITE, 'path': path, 'stores': stores(t),
+    t.update({'b': b, 'site': SITE, 'path': path, 'ogimg': SITE + ('img/og.jpg' if lang == 'ja' else 'img/og_en.jpg'), 'stores': stores(t),
               'cast.tabs': tabs, 'cast.panels': panels, 'cast.later': later,
               'chapters': chapters_html(lang, t, b), 'features': feats_html(lang),
               'screens': screens_html(lang, b), 'news': news_html(lang), 'faq': faq_html(lang),
