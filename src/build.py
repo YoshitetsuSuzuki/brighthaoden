@@ -197,8 +197,8 @@ FEATS = {
 }
 
 SCREENS = {
- 'ja': [('01', '測定の一枚絵'), ('02', '追放の場面'), ('04', '属性バトル'), ('05', '決め技の演出'), ('06', 'ラグナの村'), ('07', '衣装の着せ替え'), ('08', 'タイトル画面')],
- 'en': [('01', 'The measuring scene'), ('02', 'The exile'), ('04', 'Elemental battle'), ('05', 'Finishing move'), ('06', 'The village of Ragna'), ('07', 'Wardrobe'), ('08', 'Title screen')],
+ 'ja': [('01', 'タイトル'), ('02', '15歳の測定'), ('03', '兄に捨てられる'), ('04', '運命の出会い'), ('05', '有利がひと目でわかるバトル'), ('06', '大技と合体技'), ('07', '仲間とめぐる五つの国'), ('08', '村を歩いて強くなる'), ('09', 'クリア後も続く冒険')],
+ 'en': [('01', 'Title'), ('02', 'The measuring at fifteen'), ('03', 'Cast out by his brother'), ('04', 'A fateful meeting'), ('05', 'Battles you can read at a glance'), ('06', 'Finishers and combo attacks'), ('07', 'Five kingdoms, many companions'), ('08', 'Grow stronger in the village'), ('09', 'The adventure goes on after the end')],
 }
 
 NEWS = {
@@ -306,8 +306,8 @@ def feats_html(lang):
 
 def screens_html(lang, b):
     return ''.join(
-        f'<li><button class="ss__btn" type="button" data-full="{b}img/ss/{lang}_{n}.webp" aria-label="{E(cap)}">'
-        f'<img src="{b}img/ss/{lang}_{n}.webp" width="430" height="932" alt="{E(cap)}" loading="lazy" decoding="async"></button></li>'
+        f'<li><button class="ss__btn" type="button" data-full="{b}img/ss/{lang}_{n}.webp?v={ver(f"img/ss/{lang}_{n}.webp")}" aria-label="{E(cap)}">'
+        f'<img src="{b}img/ss/{lang}_{n}.webp?v={ver(f"img/ss/{lang}_{n}.webp")}" width="430" height="932" alt="{E(cap)}" loading="lazy" decoding="async"></button></li>'
         for n, cap in SCREENS[lang])
 
 
